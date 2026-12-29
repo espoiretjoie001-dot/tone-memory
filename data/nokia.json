@@ -1,16 +1,16 @@
 {
   "id": "nokia",
   "name": "Nokia",
-  "version": 6,
+  "version": 7,
   "models": [
-    { "id": "nokia-1994", "name": "1994 - الأحادية", "year": 1994, "image": "", "tones": [{ "name": "Nokia Tune - Monophonic", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
-    { "id": "nokia-2002", "name": "2002 - البوليفونية", "year": 2002, "image": "", "tones": [{ "name": "Nokia Tune - MIDI", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "nokia-2004", "name": "2004 - البيانو", "year": 2004, "image": "", "tones": [{ "name": "Nokia Tune - Piano", "file": "https://static.wikitide.net/lpcwikiwiki/e/ee/Nokia_Tune_%282004_Audio_Version%29.ogg", "available": true }] },
-    { "id": "nokia-2005", "name": "2005 - بيانو 8800", "year": 2005, "image": "", "tones": [{ "name": "Nokia Tune - 8800 Piano", "file": "https://static.wikitide.net/lpcwikiwiki/4/47/Nokia_Tune_%282005_Audio_Version%29.ogg", "available": true }] },
-    { "id": "nokia-2008", "name": "2008 - الغيتار", "year": 2008, "image": "", "tones": [{ "name": "Nokia Tune - Guitar", "file": "https://static.wikitide.net/lpcwikiwiki/7/7a/Nokia_Tune_%282008_Audio_Version%29.ogg", "available": true }] },
-    { "id": "nokia-2011", "name": "2011 - الماريمبا", "year": 2011, "image": "", "tones": [{ "name": "Nokia Tune - Marimba", "file": "https://static.wikitide.net/lpcwikiwiki/d/d1/Nokia_Tune_%282011_Audio_Version%29.ogg", "available": true }] },
-    { "id": "nokia-2011-remix", "name": "2011 - Remix", "year": 2011, "image": "", "tones": [{ "name": "Nokia Tune Remix", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_Remix.ogg", "available": true }] },
-    { "id": "nokia-2013", "name": "2013 - Lumia", "year": 2013, "image": "", "tones": [{ "name": "Nokia Tune - Lumia", "file": "https://static.wikitide.net/lpcwikiwiki/c/c0/Nokia_Tune_%282013_Audio_Version%29.ogg", "available": true }] },
-    { "id": "nokia-2018", "name": "2018 - الحديثة", "year": 2018, "image": "", "tones": [{ "name": "Nokia Tune - HMD", "file": "https://static.wikitide.net/lpcwikiwiki/7/79/Nokia_Tune_%282018_Audio_Version%29.ogg", "available": true }] }
+    { "id": "nokia-1994", "name": "1994 - Nokia 2110", "year": 1994, "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Nokia_2110i_NHE-4NX.jpg/500px-Nokia_2110i_NHE-4NX.jpg", "tones": [{ "name": "Nokia Tune - Monophonic", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2002", "name": "2002 - Nokia 3510", "year": 2002, "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Nokia_3510i_%28Lotokot%29_%28crop%29.jpg/500px-Nokia_3510i_%28Lotokot%29_%28crop%29.jpg", "tones": [{ "name": "Nokia Tune - MIDI", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2004", "name": "2004 - Nokia 9500", "year": 2004, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nokia_9500.jpg?width=500", "tones": [{ "name": "Nokia Tune - Piano", "file": "https://static.wikitide.net/lpcwikiwiki/e/ee/Nokia_Tune_%282004_Audio_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2005", "name": "2005 - Nokia 8800", "year": 2005, "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Nokia_8800.png/500px-Nokia_8800.png", "tones": [{ "name": "Nokia Tune - 8800 Piano", "file": "https://static.wikitide.net/lpcwikiwiki/4/47/Nokia_Tune_%282005_Audio_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2008", "name": "2008 - Nokia N78", "year": 2008, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nokia_N78.jpg?width=500", "tones": [{ "name": "Nokia Tune - Guitar", "file": "https://static.wikitide.net/lpcwikiwiki/7/7a/Nokia_Tune_%282008_Audio_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2011", "name": "2011 - Nokia N9", "year": 2011, "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Nokia_N9.jpg/500px-Nokia_N9.jpg", "tones": [{ "name": "Nokia Tune - Marimba", "file": "https://static.wikitide.net/lpcwikiwiki/d/d1/Nokia_Tune_%282011_Audio_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2011-remix", "name": "2011 - Lumia 800 Remix", "year": 2011, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nokia_Lumia.jpg?width=500", "tones": [{ "name": "Nokia Tune Remix", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_Remix.ogg", "available": true }] },
+    { "id": "nokia-2013", "name": "2013 - Lumia 920", "year": 2013, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nokia_Lumia_920.jpg?width=500", "tones": [{ "name": "Nokia Tune - Lumia", "file": "https://static.wikitide.net/lpcwikiwiki/c/c0/Nokia_Tune_%282013_Audio_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2018", "name": "2018 - Nokia 7 Plus", "year": 2018, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nokia_7_Plus.jpg?width=500", "tones": [{ "name": "Nokia Tune - HMD", "file": "https://static.wikitide.net/lpcwikiwiki/7/79/Nokia_Tune_%282018_Audio_Version%29.ogg", "available": true }] }
   ]
 }
