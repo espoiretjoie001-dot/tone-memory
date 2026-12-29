@@ -1,7 +1,7 @@
 {
   "id": "samsung",
   "name": "Samsung",
-  "version": 3,
+  "version": 4,
   "models": [
     { "id": "samsung-2010", "name": "2010 - Galaxy S", "year": 2010, "image": "s1.jpg", "tones": [{ "name": "Samsung Tune", "file": "https://static.wikitide.net/lpcwikiwiki/0/05/Samsung_tune_galaxy_s.ogg", "available": true }] },
     { "id": "samsung-2011", "name": "2011 - Galaxy S2", "year": 2011, "image": "s2.jpg", "tones": [{ "name": "Over the Horizon 2011", "file": "https://static.wikitide.net/lpcwikiwiki/c/cd/SII_Over_the_horizon.ogg", "available": true }] },
@@ -9,6 +9,15 @@
     { "id": "samsung-2013", "name": "2013 - Galaxy S4", "year": 2013, "image": "s4.jpg", "tones": [{ "name": "Over the Horizon 2013", "file": "https://static.wikitide.net/lpcwikiwiki/8/84/Over_the_horizon_%28S4_and_S5%29.ogg", "available": true }] },
     { "id": "samsung-2015", "name": "2015 - Galaxy S6", "year": 2015, "image": "s6.jpg", "tones": [{ "name": "Over the Horizon 2015", "file": "https://static.wikitide.net/lpcwikiwiki/1/1b/Over_the_Horizon_%28S6%29.ogg", "available": true }] },
     { "id": "samsung-2016", "name": "2016 - Galaxy S7", "year": 2016, "image": "s7.jpg", "tones": [{ "name": "Over the Horizon 2016", "file": "https://static.wikitide.net/lpcwikiwiki/c/c0/Over_the_Horizon_%28S7%29.ogg", "available": true }] },
-    { "id": "samsung-2017", "name": "2017 - Galaxy S8", "year": 2017, "image": "s8.jpg", "tones": [{ "name": "Over the Horizon 2017", "file": "https://static.wikitide.net/lpcwikiwiki/b/bf/Over_the_Horizon_%28S8%29.ogg", "available": true }] }
+    { "id": "samsung-2017", "name": "2017 - Galaxy S8", "year": 2017, "image": "s8.jpg", "tones": [{ "name": "Over the Horizon 2017", "file": "https://static.wikitide.net/lpcwikiwiki/b/bf/Over_the_Horizon_%28S8%29.ogg", "available": true }] },
+    { "id": "samsung-2018", "name": "2018 - Galaxy S9", "year": 2018, "image": "s9.jpg", "tones": [{ "name": "Over the Horizon 2018", "file": "oth2018.ogg", "available": true }] },
+    { "id": "samsung-2019", "name": "2019 - Galaxy S10", "year": 2019, "image": "s10.jpg", "tones": [{ "name": "Over the Horizon 2019", "file": "oth2019.ogg", "available": true }] },
+    { "id": "samsung-2020", "name": "2020 - Galaxy S20", "year": 2020, "image": "s20.jpg", "tones": [{ "name": "Over the Horizon 2020", "file": "oth2020.ogg", "available": true }] },
+    { "id": "samsung-2021", "name": "2021 - Galaxy S21", "year": 2021, "image": "s21.jpg", "tones": [{ "name": "Over the Horizon 2021", "file": "oth2021.ogg", "available": true }] },
+    { "id": "samsung-2022", "name": "2022 - Galaxy S22", "year": 2022, "image": "s22.jpg", "tones": [{ "name": "Over the Horizon 2022", "file": "oth2022.ogg", "available": true }] },
+    { "id": "samsung-2023", "name": "2023 - Galaxy S23", "year": 2023, "image": "s23.jpg", "tones": [{ "name": "Over the Horizon 2023", "file": "oth2023.ogg", "available": true }] },
+    { "id": "samsung-2024", "name": "2024 - Galaxy S24", "year": 2024, "image": "s24.jpg", "tones": [{ "name": "Over the Horizon 2024", "file": "oth2024.ogg", "available": true }] },
+    { "id": "samsung-2025", "name": "2025 - Galaxy S25", "year": 2025, "image": "s25.jpg", "tones": [{ "name": "Over the Horizon 2025", "file": "oth2025.ogg", "available": true }] },
+    { "id": "samsung-2026", "name": "2026 - Galaxy S26", "year": 2026, "image": "s26.jpg", "tones": [{ "name": "Over the Horizon 2026", "file": "oth2026.ogg", "available": true }] }
   ]
 }
