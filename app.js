@@ -19,12 +19,26 @@ function goHome(){brandPageEl.classList.add('hidden');modelPageEl.classList.add(
 function backToBrand(){modelPageEl.classList.add('hidden');brandPageEl.classList.remove('hidden');}
 
 async function fetchImage(model){
-  if(model.image){const res=await fetch(model.image);if(!res.ok)return null;const blob=await res.blob();return blob.size?blob:null;}
-  const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:model.name+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'20',prop:'imageinfo',iiprop:'url|mime',iiurlwidth:'500',format:'json',origin:'*'});
-  const res=await fetch('https://commons.wikimedia.org/w/api.php?'+params);if(!res.ok)return null;
-  const data=await res.json(),pages=Object.values(data.query?.pages||{});
-  const candidates=pages.map(page=>({title:page.title||'',info:page.imageinfo?.[0]})).filter(x=>x.info).filter(x=>x.info.mime==='image/jpeg'||x.info.mime==='image/png').filter(x=>!/logo|icon|diagram|box|package|manual|advert/i.test(x.title));
-  for(const item of candidates){const url=item.info.thumburl||item.info.url;if(!url)continue;try{const r=await fetch(url);if(!r.ok)continue;const blob=await r.blob();if(blob.size>5000)return blob;}catch(e){}}
+  if(model.image){
+    try{
+      const res=await fetch(model.image);
+      if(!res.ok)return null;
+      const blob=await res.blob();
+      return blob.size?blob:null;
+    }catch(e){return null;}
+  }
+  try{
+    const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:model.name+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'20',prop:'imageinfo',iiprop:'url|mime',iiurlwidth:'500',format:'json',origin:'*'});
+    const res=await fetch('https://commons.wikimedia.org/w/api.php?'+params);
+    if(!res.ok)return null;
+    const data=await res.json(),pages=Object.values(data.query?.pages||{});
+    const candidates=pages.map(page=>({title:page.title||'',info:page.imageinfo?.[0]})).filter(x=>x.info).filter(x=>x.info.mime==='image/jpeg'||x.info.mime==='image/png').filter(x=>!/logo|icon|diagram|box|package|manual|advert/i.test(x.title));
+    for(const item of candidates){
+      const url=item.info.thumburl||item.info.url;
+      if(!url)continue;
+      try{const r=await fetch(url);if(!r.ok)continue;const blob=await r.blob();if(blob.size>5000)return blob;}catch(e){}
+    }
+  }catch(e){}
   return null;
 }
 
@@ -35,10 +49,8 @@ async function downloadBrand(){
     const res=await fetch(currentBrand.data+'?t='+Date.now(),{cache:'no-store'});
     if(!res.ok)throw new Error('ملف بيانات '+currentBrand.name+' مازال ما تصايبش: '+currentBrand.data);
     const pack=await res.json();
-
     const availableTones=[];
     pack.models.forEach(model=>{(model.tones||[]).filter(t=>t.available).forEach(t=>availableTones.push(t));});
-
     const total=pack.models.length+availableTones.length;
     let done=0;const images=new Map(),tones=new Map(),missingImages=[];
     setProgress(done,total,'تم العثور على '+pack.models.length+' موديل و'+availableTones.length+' نغمة رئيسية');
@@ -86,7 +98,7 @@ async function renderModels(){
     const url=blob?URL.createObjectURL(blob):'';if(url)objectUrls.push(url);
     const available=(model.tones||[]).filter(t=>t.available).length;
     const card=document.createElement('div');card.className='card';
-    card.innerHTML=`${url?`<img class="modelImg" src="${url}">`:`<div class="modelImg noImg">بلا صورة</div>`}<div class="modelName">${model.name}</div><div class="small">${model.year||''}<br>${available?'النغمة الرئيسية متوفرة':'النغمة الرئيسية مازال ما تزادت'}</div>`;
+    card.innerHTML=`${url?`<img class="modelImg" src="${url}">`:`<div class="modelImg noImg">${model.year||'بلا صورة'}</div>`}<div class="modelName">${model.name}</div><div class="small">${model.year||''}<br>${available?'النغمة الرئيسية متوفرة':'النغمة الرئيسية مازال ما تزادت'}</div>`;
     card.onclick=()=>openModel(model,url);modelsEl.appendChild(card);
   }
 }
