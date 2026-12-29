@@ -110,15 +110,26 @@ function openModel(model,imgUrl){
   const tonesEl=document.getElementById('tones');
   tones.forEach(tone=>{
     const row=document.createElement('div');row.className='tone'+(tone.available?'':' unavailable');
-    row.innerHTML=`<span>${tone.name}</span><button ${tone.available?'':'disabled'}>${tone.available?'▶ اسمع':'مازال ما ترفعاتش'}</button>`;
+    row.innerHTML=`<span>${tone.name}</span><span style="display:flex;gap:6px"><button class="playBtn" ${tone.available?'':'disabled'}>${tone.available?'▶ اسمع':'مازال ما ترفعاتش'}</button>${tone.available?'<button class="dlBtn">⬇ حمل</button>':''}</span>`;
     if(tone.available){
-      row.querySelector('button').onclick=async e=>{
+      row.querySelector('.playBtn').onclick=async e=>{
         if(currentAudio){currentAudio.pause();currentAudio=null;e.target.textContent='▶ اسمع';return;}
         const blob=await dbGet('file:'+tone.file);
         if(!blob){alert('هذه النغمة ما محفوظةش. عاود حمل الحزمة.');return;}
         const url=URL.createObjectURL(blob);objectUrls.push(url);
         currentAudio=new Audio(url);await currentAudio.play();e.target.textContent='■ وقف';
         currentAudio.onended=()=>{e.target.textContent='▶ اسمع';currentAudio=null;};
+      };
+      row.querySelector('.dlBtn').onclick=async ()=>{
+        const blob=await dbGet('file:'+tone.file);
+        if(!blob){alert('هذه النغمة ما محفوظةش. عاود حمل الحزمة.');return;}
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;
+        a.download=(model.name+' - '+tone.name).replace(/[^\w\- ]+/g,'')+'.ogg';
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),4000);
+        alert('تحملات النغمة ✓\nباش تديرها نغمة رنين: الإعدادات ← الصوت ← نغمة الرنين ← اختار الملف اللي تحمل');
       };
     }
     tonesEl.appendChild(row);
@@ -135,5 +146,6 @@ async function deleteBrand(){
 
 document.getElementById('search').oninput=renderBrands;
 downloadBtn.onclick=downloadBrand;
+deleteBtn.onclick=deleteBtn;
 deleteBtn.onclick=deleteBrand;
 loadBrands();
