@@ -3,7 +3,7 @@
   "name": "Samsung",
   "version": 1,
   "models": [
-    { "id": "samsung-2010", "name": "2010 - Galaxy S", "year": 2010, "image": "s1.jpg", "tones": [{ "name": "Samsung Tune", "file": "https://static.wikitide.net/lpcwikiwiki/0/05/Samsung_tune.ogg", "available": true }] },
+    { "id": "samsung-2010", "name": "2010 - Galaxy S", "year": 2010, "image": "s1.jpg", "tones": [{ "name": "Samsung Tune", "file": "https://static.wikitide.net/lpcwikiwiki/0/05/Samsung_tune_galaxy_s.ogg", "available": true }] },
     { "id": "samsung-2011", "name": "2011 - Galaxy S2", "year": 2011, "image": "s2.jpg", "tones": [{ "name": "Over the Horizon 2011", "file": "https://static.wikitide.net/lpcwikiwiki/9/98/SII_Over_the_horizon.ogg", "available": true }] },
     { "id": "samsung-2012", "name": "2012 - Galaxy S3", "year": 2012, "image": "s3.jpg", "tones": [{ "name": "Over the Horizon 2012", "file": "https://static.wikitide.net/lpcwikiwiki/3/3f/Samsung_-_Over_the_Horizon_2012_%28ringtone%29.ogg", "available": true }] },
     { "id": "samsung-2013", "name": "2013 - Galaxy S4", "year": 2013, "image": "s4.jpg", "tones": [{ "name": "Over the Horizon 2013", "file": "https://static.wikitide.net/lpcwikiwiki/8/84/Over_the_horizon_%28S4%2CS5%29.ogg", "available": true }] },
