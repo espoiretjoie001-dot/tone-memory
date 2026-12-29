@@ -9,6 +9,15 @@ async function dbDelete(key){const db=await openDB();return new Promise((resolve
 function setProgress(done,total,label){const p=total?Math.round(done/total*100):0;progressBox.style.display='block';percentEl.style.display='block';bar.style.width=p+'%';percentEl.textContent=p+'%';fileNameEl.textContent=label||'';}
 function hideProgress(){progressBox.style.display='none';percentEl.style.display='none';fileNameEl.textContent='';bar.style.width='0%';}
 
+function toast(msg){
+  let el=document.getElementById('toast');
+  if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el);}
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.classList.remove('show'),2000);
+}
+
 async function loadBrands(){try{const res=await fetch('data/brands.json?t='+Date.now());if(!res.ok)throw new Error('ما لقيناش data/brands.json');brands=(await res.json()).brands;homeStatus.textContent='';renderBrands();}catch(e){homeStatus.innerHTML='<span class="error">'+e.message+'</span>';}}
 
 function renderBrands(){const q=document.getElementById('search').value.trim().toLowerCase();brandsEl.innerHTML='';brands.filter(b=>b.name.toLowerCase().includes(q)).forEach(brand=>{const card=document.createElement('div');card.className='card brandCard';card.innerHTML='<div class="brandName">'+brand.name+'</div><div class="small">اضغط لعرض الموديلات</div>';card.onclick=()=>openBrand(brand);brandsEl.appendChild(card);});}
@@ -80,6 +89,7 @@ async function downloadBrand(){
 
     setProgress(total,total,'اكتمل التحميل ✓');
     statusEl.innerHTML='<span class="success">اكتمل تحميل الحزمة كاملة ✓</span>';
+    toast('اكتمل تحميل الحزمة ✓');
     await renderModels();
     if(missingImages.length)statusEl.innerHTML+='<br><span class="error">ما لقيناش صور: '+missingImages.join('، ')+'</span>';
     setTimeout(hideProgress,1400);
@@ -115,21 +125,21 @@ function openModel(model,imgUrl){
       row.querySelector('.playBtn').onclick=async e=>{
         if(currentAudio){currentAudio.pause();currentAudio=null;e.target.textContent='▶ اسمع';return;}
         const blob=await dbGet('file:'+tone.file);
-        if(!blob){alert('هذه النغمة ما محفوظةش. عاود حمل الحزمة.');return;}
+        if(!blob){toast('عاود حمل الحزمة أولا');return;}
         const url=URL.createObjectURL(blob);objectUrls.push(url);
         currentAudio=new Audio(url);await currentAudio.play();e.target.textContent='■ وقف';
         currentAudio.onended=()=>{e.target.textContent='▶ اسمع';currentAudio=null;};
       };
       row.querySelector('.dlBtn').onclick=async ()=>{
         const blob=await dbGet('file:'+tone.file);
-        if(!blob){alert('هذه النغمة ما محفوظةش. عاود حمل الحزمة.');return;}
+        if(!blob){toast('عاود حمل الحزمة أولا');return;}
         const url=URL.createObjectURL(blob);
         const a=document.createElement('a');
         a.href=url;
         a.download=(model.name+' - '+tone.name).replace(/[^\w\- ]+/g,'')+'.ogg';
         document.body.appendChild(a);a.click();a.remove();
         setTimeout(()=>URL.revokeObjectURL(url),4000);
-        alert('تحملات النغمة ✓\nباش تديرها نغمة رنين: الإعدادات ← الصوت ← نغمة الرنين ← اختار الملف اللي تحمل');
+        toast('تحملات النغمة ✓');
       };
     }
     tonesEl.appendChild(row);
@@ -142,10 +152,10 @@ async function deleteBrand(){
   if(pack){for(const model of pack.models){await dbDelete('image:'+pack.id+':'+model.id);for(const tone of model.tones||[])await dbDelete('file:'+tone.file);}}
   await dbDelete('pack:'+currentBrand.id);currentPack=null;modelsEl.innerHTML='';hideProgress();
   statusEl.textContent='تحذفات حزمة '+currentBrand.name+' من الهاتف.';
+  toast('تحذفات الحزمة');
 }
 
 document.getElementById('search').oninput=renderBrands;
 downloadBtn.onclick=downloadBrand;
-deleteBtn.onclick=deleteBtn;
 deleteBtn.onclick=deleteBrand;
 loadBrands();
