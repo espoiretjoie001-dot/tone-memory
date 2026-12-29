@@ -13,7 +13,7 @@ async function loadBrands(){try{const res=await fetch('data/brands.json?t='+Date
 
 function renderBrands(){const q=document.getElementById('search').value.trim().toLowerCase();brandsEl.innerHTML='';brands.filter(b=>b.name.toLowerCase().includes(q)).forEach(brand=>{const card=document.createElement('div');card.className='card brandCard';card.innerHTML='<div class="brandName">'+brand.name+'</div><div class="small">اضغط لعرض الموديلات</div>';card.onclick=()=>openBrand(brand);brandsEl.appendChild(card);});}
 
-async function openBrand(brand){currentBrand=brand;currentPack=null;homeEl.classList.add('hidden');modelPageEl.classList.add('hidden');brandPageEl.classList.remove('hidden');document.getElementById('brandTitle').textContent=brand.name;downloadBtn.textContent='⬇ حمل حزمة '+brand.name+' كاملة';hideProgress();modelsEl.innerHTML='';const cached=await dbGet('pack:'+brand.id);if(cached){currentPack=cached;statusEl.innerHTML='<span class="success">الحزمة محفوظة وجاهزة بلا إنترنت ✓</span>';await renderModels();}else{statusEl.innerHTML='حزمة <b>'+brand.name+'</b> مازال ما تحملاتش.<br>اضغط زر التحميل باش تحمل الصور وجميع النغمات المتوفرة مرة واحدة.';}}
+async function openBrand(brand){currentBrand=brand;currentPack=null;homeEl.classList.add('hidden');modelPageEl.classList.add('hidden');brandPageEl.classList.remove('hidden');document.getElementById('brandTitle').textContent=brand.name;downloadBtn.textContent='⬇ حمل حزمة '+brand.name+' كاملة';hideProgress();modelsEl.innerHTML='';const cached=await dbGet('pack:'+brand.id);if(cached){currentPack=cached;statusEl.innerHTML='<span class="success">الحزمة محفوظة وجاهزة بلا إنترنت ✓</span>';await renderModels();}else{statusEl.innerHTML='حزمة <b>'+brand.name+'</b> مازال ما تحملاتش.<br>اضغط زر التحميل باش تحمل الصور والنغمة الرئيسية لكل موديل مرة واحدة.';}}
 
 function goHome(){brandPageEl.classList.add('hidden');modelPageEl.classList.add('hidden');homeEl.classList.remove('hidden');}
 function backToBrand(){modelPageEl.classList.add('hidden');brandPageEl.classList.remove('hidden');}
@@ -28,20 +28,6 @@ async function fetchImage(model){
   return null;
 }
 
-async function fetchWikiTones(model){
-  const endpoints=['https://lpcwiki.miraheze.org/w/api.php','https://gtrxac.fi/w/api.php'];
-  for(const endpoint of endpoints){
-    try{
-      const params=new URLSearchParams({action:'query',list:'allimages',aiprefix:model.id+'_',ailimit:'500',aiprop:'url|mime',format:'json',origin:'*'});
-      const res=await fetch(endpoint+'?'+params);if(!res.ok)continue;
-      const data=await res.json(),files=data.query?.allimages||[];
-      const tones=files.filter(f=>/\.(ogg|mp3|wav|m4a)$/i.test(f.name)).map(f=>({name:f.name.replace(new RegExp('^'+model.id+'_','i'),'').replace(/\.(ogg|mp3|wav|m4a)$/i,'').replaceAll('_',' '),file:f.url,available:true}));
-      if(tones.length)return tones;
-    }catch(e){}
-  }
-  return [];
-}
-
 async function downloadBrand(){
   downloadBtn.disabled=true;deleteBtn.disabled=true;modelsEl.innerHTML='';
   try{
@@ -50,21 +36,12 @@ async function downloadBrand(){
     if(!res.ok)throw new Error('ملف بيانات '+currentBrand.name+' مازال ما تصايبش: '+currentBrand.data);
     const pack=await res.json();
 
-    statusEl.textContent='كنقلبو على جميع النغمات المتوفرة...';
-    for(const model of pack.models){
-      const found=await fetchWikiTones(model);
-      if(found.length){
-        const existing=model.tones||[],existingFiles=new Set(existing.map(t=>t.file));
-        model.tones=existing.concat(found.filter(t=>!existingFiles.has(t.file)));
-      }
-    }
-
     const availableTones=[];
     pack.models.forEach(model=>{(model.tones||[]).filter(t=>t.available).forEach(t=>availableTones.push(t));});
 
     const total=pack.models.length+availableTones.length;
     let done=0;const images=new Map(),tones=new Map(),missingImages=[];
-    setProgress(done,total,'تم العثور على '+pack.models.length+' موديل و'+availableTones.length+' نغمة متوفرة');
+    setProgress(done,total,'تم العثور على '+pack.models.length+' موديل و'+availableTones.length+' نغمة رئيسية');
 
     for(const model of pack.models){
       setProgress(done,total,'كنحملو صورة '+model.name);
@@ -107,9 +84,9 @@ async function renderModels(){
   for(const model of currentPack.models){
     const blob=await dbGet('image:'+currentPack.id+':'+model.id);
     const url=blob?URL.createObjectURL(blob):'';if(url)objectUrls.push(url);
-    const available=(model.tones||[]).filter(t=>t.available).length,total=(model.tones||[]).length;
+    const available=(model.tones||[]).filter(t=>t.available).length;
     const card=document.createElement('div');card.className='card';
-    card.innerHTML=`${url?`<img class="modelImg" src="${url}">`:`<div class="modelImg noImg">بلا صورة</div>`}<div class="modelName">${model.name}</div><div class="small">${model.year||''}<br>${available} من ${total} نغمة متوفرة</div>`;
+    card.innerHTML=`${url?`<img class="modelImg" src="${url}">`:`<div class="modelImg noImg">بلا صورة</div>`}<div class="modelName">${model.name}</div><div class="small">${model.year||''}<br>${available?'النغمة الرئيسية متوفرة':'النغمة الرئيسية مازال ما تزادت'}</div>`;
     card.onclick=()=>openModel(model,url);modelsEl.appendChild(card);
   }
 }
@@ -117,7 +94,7 @@ async function renderModels(){
 function openModel(model,imgUrl){
   brandPageEl.classList.add('hidden');modelPageEl.classList.remove('hidden');
   const detail=document.getElementById('modelDetail'),tones=model.tones||[];
-  detail.innerHTML=`<div class="box"><h2>${model.name}</h2><div class="small">سنة الإصدار: ${model.year||'غير معروفة'}</div>${imgUrl?`<img class="detailImg" src="${imgUrl}" style="margin-top:12px">`:''}<div id="tones"></div>${tones.length?'':'<div class="status" style="margin-top:14px">نغمات هذا الموديل مازال ما تزادت في ملف البيانات.</div>'}</div>`;
+  detail.innerHTML=`<div class="box"><h2>${model.name}</h2><div class="small">سنة الإصدار: ${model.year||'غير معروفة'}</div>${imgUrl?`<img class="detailImg" src="${imgUrl}" style="margin-top:12px">`:''}<div id="tones"></div>${tones.length?'':'<div class="status" style="margin-top:14px">النغمة الرئيسية لهذا الموديل مازال ما تزادت.</div>'}</div>`;
   const tonesEl=document.getElementById('tones');
   tones.forEach(tone=>{
     const row=document.createElement('div');row.className='tone'+(tone.available?'':' unavailable');
