@@ -1,22 +1,13 @@
 {
   "id": "nokia",
   "name": "Nokia",
-  "version": 3,
+  "version": 4,
   "models": [
-    { "id": "2110", "name": "Nokia 2110", "year": 1994, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
-    { "id": "3210", "name": "Nokia 3210", "year": 1999, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
-    { "id": "3310", "name": "Nokia 3310", "year": 2000, "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Nokia_3310_blue.jpg/500px-Nokia_3310_blue.jpg", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
-    { "id": "3330", "name": "Nokia 3330", "year": 2001, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
-    { "id": "3410", "name": "Nokia 3410", "year": 2002, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
-    { "id": "3510i", "name": "Nokia 3510i", "year": 2002, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "6100", "name": "Nokia 6100", "year": 2002, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "6230", "name": "Nokia 6230", "year": 2004, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "6600", "name": "Nokia 6600", "year": 2003, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "7610", "name": "Nokia 7610", "year": 2004, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "8800", "name": "Nokia 8800", "year": 2005, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "n70", "name": "Nokia N70", "year": 2005, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "n73", "name": "Nokia N73", "year": 2006, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "n95", "name": "Nokia N95", "year": 2007, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
-    { "id": "5800-xpressmusic", "name": "Nokia 5800 XpressMusic", "year": 2008, "image": "", "tones": [{ "name": "Nokia Tune", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] }
+    { "id": "nokia-1994", "name": "Nokia Tune الأحادية", "year": 1994, "image": "", "tones": [{ "name": "Nokia Tune - Monophonic", "file": "https://static.wikitide.net/lpcwikiwiki/8/80/Nokia_Tune_%28Monophonic_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2002", "name": "Nokia Tune البوليفونية", "year": 2002, "image": "", "tones": [{ "name": "Nokia Tune - MIDI", "file": "https://static.wikitide.net/lpcwikiwiki/c/c9/Nokia_Tune_%28MIDI_Version%29.ogg", "available": true }] },
+    { "id": "nokia-2007", "name": "Nokia Tune بالغيتار", "year": 2007, "image": "", "tones": [{ "name": "Nokia Tune - Guitar (N95)", "file": "", "available": false }] },
+    { "id": "nokia-2011", "name": "Nokia Tune Reloaded", "year": 2011, "image": "", "tones": [{ "name": "Nokia Tune Reloaded - Dubstep", "file": "", "available": false }] },
+    { "id": "nokia-2013", "name": "Nokia Tune ديال Lumia", "year": 2013, "image": "", "tones": [{ "name": "Nokia Tune - Lumia", "file": "", "available": false }] },
+    { "id": "nokia-now", "name": "Nokia Tune الحديثة", "year": 2024, "image": "", "tones": [{ "name": "Nokia Tune - HMD", "file": "", "available": false }] }
   ]
 }
