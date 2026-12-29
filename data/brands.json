@@ -1,0 +1,26 @@
+{
+  "brands": [
+    { "id": "nokia", "name": "Nokia", "data": "data/nokia.json" },
+    { "id": "samsung", "name": "Samsung", "data": "data/samsung.json" },
+    { "id": "sony-ericsson", "name": "Sony Ericsson", "data": "data/sony-ericsson.json" },
+    { "id": "motorola", "name": "Motorola", "data": "data/motorola.json" },
+    { "id": "blackberry", "name": "BlackBerry", "data": "data/blackberry.json" },
+    { "id": "lg", "name": "LG", "data": "data/lg.json" },
+    { "id": "alcatel", "name": "Alcatel", "data": "data/alcatel.json" },
+    { "id": "siemens", "name": "Siemens", "data": "data/siemens.json" },
+    { "id": "philips", "name": "Philips", "data": "data/philips.json" },
+    { "id": "htc", "name": "HTC", "data": "data/htc.json" },
+    { "id": "huawei", "name": "Huawei", "data": "data/huawei.json" },
+    { "id": "zte", "name": "ZTE", "data": "data/zte.json" },
+    { "id": "sagem", "name": "Sagem", "data": "data/sagem.json" },
+    { "id": "sharp", "name": "Sharp", "data": "data/sharp.json" },
+    { "id": "panasonic", "name": "Panasonic", "data": "data/panasonic.json" },
+    { "id": "toshiba", "name": "Toshiba", "data": "data/toshiba.json" },
+    { "id": "nec", "name": "NEC", "data": "data/nec.json" },
+    { "id": "mitsubishi", "name": "Mitsubishi", "data": "data/mitsubishi.json" },
+    { "id": "benq", "name": "BenQ", "data": "data/benq.json" },
+    { "id": "bird", "name": "Bird", "data": "data/bird.json" },
+    { "id": "vk-mobile", "name": "VK Mobile", "data": "data/vk-mobile.json" },
+    { "id": "palm", "name": "Palm", "data": "data/palm.json" }
+  ]
+}
