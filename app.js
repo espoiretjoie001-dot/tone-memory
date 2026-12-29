@@ -137,3 +137,178 @@ function backToBrand() {
   modelPageEl.classList.add('hidden');
   brandPageEl.classList.remove('hidden');
 }
+
+async function fetchImage(model) {
+  if (model.image) {
+    const res = await fetch(model.image);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    return blob.size ? blob : null;
+  }
+
+  const params = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: model.name + ' filetype:bitmap',
+    gsrnamespace: '6',
+    gsrlimit: '20',
+    prop: 'imageinfo',
+    iiprop: 'url|mime',
+    iiurlwidth: '500',
+    format: 'json',
+    origin: '*'
+  });
+
+  const res = await fetch(
+    'https://commons.wikimedia.org/w/api.php?' + params
+  );
+  if (!res.ok) return null;
+
+  const data = await res.json();
+  const pages = Object.values(data.query?.pages || {});
+
+  const candidates = pages
+    .map(page => ({
+      title: page.title || '',
+      info: page.imageinfo?.[0]
+    }))
+    .filter(x => x.info)
+    .filter(x =>
+      x.info.mime === 'image/jpeg' ||
+      x.info.mime === 'image/png'
+    )
+    .filter(x =>
+      !/logo|icon|diagram|box|package|manual|advert/i.test(x.title)
+    );
+
+  for (const item of candidates) {
+    const url = item.info.thumburl || item.info.url;
+    if (!url) continue;
+
+    try {
+      const imgRes = await fetch(url);
+      if (!imgRes.ok) continue;
+      const blob = await imgRes.blob();
+      if (blob.size > 5000) return blob;
+    } catch (e) {}
+  }
+
+  return null;
+}
+
+async function downloadBrand() {
+  downloadBtn.disabled = true;
+  deleteBtn.disabled = true;
+  modelsEl.innerHTML = '';
+
+  try {
+    setProgress(
+      0,
+      1,
+      'كنحملو ملف بيانات ' + currentBrand.name + '...'
+    );
+
+    const res = await fetch(
+      currentBrand.data + '?t=' + Date.now(),
+      { cache: 'no-store' }
+    );
+
+    if (!res.ok) {
+      throw new Error(
+        'ملف بيانات ' + currentBrand.name +
+        ' مازال ما تصايبش: ' + currentBrand.data
+      );
+    }
+
+    const pack = await res.json();
+    const availableTones = [];
+
+    pack.models.forEach(model => {
+      (model.tones || [])
+        .filter(t => t.available)
+        .forEach(t => availableTones.push(t));
+    });
+
+    const total = pack.models.length + availableTones.length;
+    let done = 0;
+    const images = new Map();
+    const tones = new Map();
+    const missingImages = [];
+
+    setProgress(
+      done,
+      total,
+      'تم العثور على ' + pack.models.length +
+      ' موديل و' + availableTones.length + ' نغمة متوفرة'
+    );
+
+    for (const model of pack.models) {
+      setProgress(done, total, 'كنحملو صورة ' + model.name);
+
+      const blob = await fetchImage(model);
+      if (blob) images.set(model.id, blob);
+      else missingImages.push(model.name);
+
+      done++;
+      setProgress(done, total, 'تكمل ' + done + ' من ' + total);
+    }
+
+    for (const tone of availableTones) {
+      setProgress(done, total, 'كنحملو نغمة ' + tone.name);
+
+      const toneRes = await fetch(tone.file, { cache: 'no-store' });
+      if (!toneRes.ok) {
+        throw new Error(
+          'فشل تحميل نغمة ' + tone.name + ': ' + tone.file
+        );
+      }
+
+      const blob = await toneRes.blob();
+      if (!blob.size) {
+        throw new Error('ملف النغمة خاوي: ' + tone.name);
+      }
+
+      tones.set(tone.file, blob);
+      done++;
+      setProgress(done, total, 'تكمل ' + done + ' من ' + total);
+    }
+
+    statusEl.textContent = 'كنحفظو الحزمة في الهاتف...';
+
+    for (const [id, blob] of images) {
+      await dbSet('image:' + pack.id + ':' + id, blob);
+    }
+
+    for (const [file, blob] of tones) {
+      await dbSet('file:' + file, blob);
+    }
+
+    await dbSet('pack:' + pack.id, pack);
+    currentPack = pack;
+
+    setProgress(total, total, 'اكتمل التحميل ✓');
+    statusEl.innerHTML =
+      '<span class="success">اكتمل تحميل الحزمة كاملة ✓</span>';
+
+    await renderModels();
+
+    if (missingImages.length) {
+      statusEl.innerHTML +=
+        '<br><span class="error">ما لقيناش صور: ' +
+        missingImages.join('، ') +
+        '</span>';
+    }
+
+    setTimeout(hideProgress, 1400);
+
+  } catch (error) {
+    hideProgress();
+    statusEl.innerHTML =
+      '<span class="error">ما كملش التحميل</span><br>' +
+      error.message +
+      '<br>ما تحفظات حتى حزمة ناقصة.';
+  } finally {
+    downloadBtn.disabled = false;
+    deleteBtn.disabled = false;
+  }
+}
