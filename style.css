@@ -197,3 +197,11 @@ button{
 .hidden{
   display:none;
 }
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:#1c2b3a;color:#fff;padding:12px 20px;border-radius:999px;
+  font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;
+  z-index:99;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
