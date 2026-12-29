@@ -312,3 +312,137 @@ async function downloadBrand() {
     deleteBtn.disabled = false;
   }
 }
+
+async function renderModels() {
+  modelsEl.innerHTML = '';
+  objectUrls.forEach(u => URL.revokeObjectURL(u));
+  objectUrls = [];
+
+  for (const model of currentPack.models) {
+    const blob = await dbGet(
+      'image:' + currentPack.id + ':' + model.id
+    );
+    const url = blob ? URL.createObjectURL(blob) : '';
+    if (url) objectUrls.push(url);
+
+    const available =
+      (model.tones || []).filter(t => t.available).length;
+    const total = (model.tones || []).length;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      ${url
+        ? `<img class="modelImg" src="${url}">`
+        : `<div class="modelImg noImg">بلا صورة</div>`}
+      <div class="modelName">${model.name}</div>
+      <div class="small">
+        ${model.year || ''}<br>
+        ${available} من ${total} نغمة متوفرة
+      </div>
+    `;
+
+    card.onclick = () => openModel(model, url);
+    modelsEl.appendChild(card);
+  }
+}
+
+function openModel(model, imgUrl) {
+  brandPageEl.classList.add('hidden');
+  modelPageEl.classList.remove('hidden');
+
+  const detail = document.getElementById('modelDetail');
+  const tones = model.tones || [];
+
+  detail.innerHTML = `
+    <div class="box">
+      <h2>${model.name}</h2>
+      <div class="small">
+        سنة الإصدار: ${model.year || 'غير معروفة'}
+      </div>
+      ${imgUrl
+        ? `<img class="detailImg" src="${imgUrl}" style="margin-top:12px">`
+        : ''}
+      <div id="tones"></div>
+      ${tones.length
+        ? ''
+        : '<div class="status" style="margin-top:14px">نغمات هذا الموديل مازال ما تزادت في ملف البيانات.</div>'}
+    </div>
+  `;
+
+  const tonesEl = document.getElementById('tones');
+
+  tones.forEach(tone => {
+    const row = document.createElement('div');
+    row.className =
+      'tone' + (tone.available ? '' : ' unavailable');
+
+    row.innerHTML = `
+      <span>${tone.name}</span>
+      <button ${tone.available ? '' : 'disabled'}>
+        ${tone.available ? '▶ اسمع' : 'مازال ما ترفعاتش'}
+      </button>
+    `;
+
+    if (tone.available) {
+      row.querySelector('button').onclick = async e => {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio = null;
+          e.target.textContent = '▶ اسمع';
+          return;
+        }
+
+        const blob = await dbGet('file:' + tone.file);
+
+        if (!blob) {
+          alert('هذه النغمة ما محفوظةش. عاود حمل الحزمة.');
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        objectUrls.push(url);
+        currentAudio = new Audio(url);
+        await currentAudio.play();
+        e.target.textContent = '■ وقف';
+
+        currentAudio.onended = () => {
+          e.target.textContent = '▶ اسمع';
+          currentAudio = null;
+        };
+      };
+    }
+
+    tonesEl.appendChild(row);
+  });
+}
+
+async function deleteBrand() {
+  if (!currentBrand) return;
+
+  const pack =
+    currentPack || await dbGet('pack:' + currentBrand.id);
+
+  if (pack) {
+    for (const model of pack.models) {
+      await dbDelete('image:' + pack.id + ':' + model.id);
+
+      for (const tone of model.tones || []) {
+        await dbDelete('file:' + tone.file);
+      }
+    }
+  }
+
+  await dbDelete('pack:' + currentBrand.id);
+  currentPack = null;
+  modelsEl.innerHTML = '';
+  hideProgress();
+  statusEl.textContent =
+    'تحذفات حزمة ' + currentBrand.name + ' من الهاتف.';
+}
+
+document.getElementById('search').oninput = renderBrands;
+downloadBtn.onclick = downloadBrand;
+deleteBtn.onclick = deleteBrand;
+
+loadBrands();
